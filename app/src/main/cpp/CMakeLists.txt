@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.6)
 project(ImGuiExample)
+add_definitions(-DANDROID_APP)
 
 set(CMAKE_CXX_STANDARD 11)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -35,4 +36,5 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
         EGL
         GLESv3
         log
+        dl
 )

@@ -212,6 +212,12 @@ void Init(struct android_app* app)
 void Avatar(bool* show_menu_hack)
 {
     static ImVec2 avatar_pos = ImVec2(200, 200);
+    ImVec2 avatar_size = ImVec2(100, 100);
+
+    ImVec2 display_size = ImGui::GetIO().DisplaySize;
+
+//    ImGui::SetNextWindowPos(avatar_pos);
+//    ImGui::SetNextWindowSize(avatar_size);
     float radius = 50.0f;
     ImDrawList* draw_list = ImGui::GetBackgroundDrawList();
     ImGuiIO& io = ImGui::GetIO();
@@ -243,6 +249,10 @@ void Avatar(bool* show_menu_hack)
             click_started_inside = false; // nếu di chuyển thì không mở menu
         }
     }
+
+    // Giới hạn trong màn hình
+    avatar_pos.x = ImClamp(avatar_pos.x, 0.0f, display_size.x - avatar_size.x);
+    avatar_pos.y = ImClamp(avatar_pos.y, 0.0f, display_size.y - avatar_size.y);
 
     // Khi nhả chuột
     if (ImGui::IsMouseReleased(ImGuiMouseButton_Left)) {
@@ -343,6 +353,7 @@ void MenuHack(bool* show_demo_window, bool* show_another_window, bool* show_menu
         if (i < button_count - 1)
             ImGui::SameLine(0.0f, 8.0f); // cách nhau 8px
     }
+    ImGui::EndChild();
 
     ImGui::Spacing();
     ImGui::Text("This is some useful text.");
@@ -380,12 +391,12 @@ void MainLoopStep()
 
     // Poll Unicode characters via JNI
     // FIXME: do not call this every frame because of JNI overhead
-    PollUnicodeChars();
+//    PollUnicodeChars();
 
     // Open on-screen (soft) input if requested by Dear ImGui
     static bool WantTextInputLast = false;
-    if (io.WantTextInput && !WantTextInputLast)
-        ShowSoftKeyboardInput();
+//    if (io.WantTextInput && !WantTextInputLast)
+//        ShowSoftKeyboardInput();
     WantTextInputLast = io.WantTextInput;
 
     // Start the Dear ImGui frame

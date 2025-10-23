@@ -1,21 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.example.imguiandroid">
 
     <application
-        android:label="ImGuiExample"
-        android:allowBackup="false"
-        android:fullBackupContent="false"
-        android:hasCode="true">
+        android:label="ImGui Example"
+        android:hasCode="true"
+        android:allowBackup="true"
+        android:supportsRtl="true"
+        tools:replace="appComponentFactory"
+        android:appComponentFactory="android.app.AppComponentFactory">
 
         <activity
-            android:name=".MainActivity"
-            android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
-            android:configChanges="orientation|keyboardHidden|screenSize"
-            android:exported="true">
-            <meta-data android:name="android.app.lib_name"
+            android:name="android.app.NativeActivity"
+            android:exported="true"
+            android:configChanges="orientation|keyboardHidden|screenSize">
+            <meta-data
+                android:name="android.app.lib_name"
                 android:value="ImGuiExample" />
-
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
